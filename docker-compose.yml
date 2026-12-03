@@ -1,0 +1,15 @@
+services:
+  ewaste-app:
+    build: .
+    container_name: ewaste-management
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_FILE: /app/data/ewaste.db
+    volumes:
+      - ewaste-data:/app/data
+    restart: unless-stopped
+volumes:
+  ewaste-data:
